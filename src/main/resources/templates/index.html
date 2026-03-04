@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sistema de Cajero</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h1>Sistema de Cajero - Ricardo Monroy</h1>
+
+<hr>
+
+<h2>Consultar Saldo</h2>
+<form action="/cajero/saldo" method="get">
+    Documento: <input type="text" name="documento" required>
+    <button type="submit">Consultar</button>
+</form>
+
+<hr>
+
+<h2>Retirar Dinero</h2>
+<form action="/cajero/retirar" method="post">
+    Documento: <input type="text" name="documento" required><br>
+    Monto: <input type="number" name="monto" required><br>
+    <button type="submit">Retirar</button>
+</form>
+
+<hr>
+
+<h2>Transferir Dinero</h2>
+<form action="/cajero/transferir" method="post">
+    Documento Origen: <input type="text" name="origen" required><br>
+    Documento Destino: <input type="text" name="destino" required><br>
+    Monto: <input type="number" name="monto" required><br>
+    <button type="submit">Transferir</button>
+</form>
+
+</body>
+</html>

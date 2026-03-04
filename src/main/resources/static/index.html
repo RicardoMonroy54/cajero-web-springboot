@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cajero Web - Ricardo Monroy</title>
+
+    <style>
+        :root{
+            --card:#ffffff;
+            --muted:#6b7280;
+            --text:#111827;
+            --line:#e5e7eb;
+
+            --primary:#2563eb;
+            --primary2:#1d4ed8;
+
+            --danger:#dc2626;
+            --danger2:#b91c1c;
+
+            --success:#16a34a;
+            --success2:#15803d;
+
+            --shadow2: 0 10px 25px rgba(0,0,0,.12);
+            --radius: 16px;
+        }
+
+        *{ box-sizing:border-box; }
+
+        body{
+            margin:0;
+            font-family: Arial, Helvetica, sans-serif;
+            color:var(--text);
+            background: #f3f4f6;
+            min-height:100vh;
+        }
+
+        .topbar{
+            background:#ffffff;
+            border-bottom:1px solid var(--line);
+            padding:14px 18px;
+        }
+
+        .topbarInner{
+            max-width:1200px;
+            margin:0 auto;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:14px;
+        }
+
+        .brand{
+            font-size:20px;
+            font-weight:800;
+        }
+
+        .smallMuted{
+            font-size:12px;
+            color:var(--muted);
+        }
+
+        .container{
+            max-width:1200px;
+            margin:22px auto;
+            padding:0 14px;
+        }
+
+        .grid{
+            display:grid;
+            grid-template-columns: 1fr;
+            gap:18px;
+        }
+
+        @media (min-width: 1000px){
+            .grid{
+                grid-template-columns: 360px 1fr;
+            }
+        }
+
+        .card{
+            background:var(--card);
+            border:1px solid rgba(0,0,0,.04);
+            border-radius:var(--radius);
+            box-shadow: 0 10px 25px rgba(0,0,0,.08);
+            overflow:hidden;
+        }
+
+        .cardHeader{
+            padding:16px 16px;
+            border-bottom:1px solid var(--line);
+            background:#fafafa;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:10px;
+        }
+
+        .cardHeader h2{
+            margin:0;
+            font-size:16px;
+        }
+
+        .cardBody{
+            padding:16px;
+        }
+
+        label{
+            display:block;
+            font-size:12px;
+            color:var(--muted);
+            margin-bottom:6px;
+        }
+
+        input{
+            width:100%;
+            padding:11px 12px;
+            border:1px solid #d1d5db;
+            border-radius:10px;
+            font-size:14px;
+            outline:none;
+            transition:.15s;
+            margin-bottom:12px;
+        }
+
+        input:focus{
+            border-color: rgba(37,99,235,.9);
+            box-shadow: 0 0 0 4px rgba(37,99,235,.15);
+        }
+
+        .btn{
+            border:none;
+            cursor:pointer;
+            padding:11px 12px;
+            border-radius:10px;
+            font-weight:700;
+            font-size:13px;
+            transition:.18s;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            gap:8px;
+            user-select:none;
+            white-space:nowrap;
+        }
+
+        .btn:active{ transform:scale(.99); }
+
+        .btn.full{ width:100%; }
+
+        .btn.primary{ background:var(--primary); color:white; }
+        .btn.primary:hover{ background:var(--primary2); }
+
+        .btn.ghost{
+            background:transparent;
+            border:1px solid #d1d5db;
+            color:#111827;
+        }
+        .btn.ghost:hover{ background:#f3f4f6; }
+
+        .btn.danger{ background:var(--danger); color:white; }
+        .btn.danger:hover{ background:var(--danger2); }
+
+        .btn.success{ background:var(--success); color:white; }
+        .btn.success:hover{ background:var(--success2); }
+
+        .mini{ padding:8px 10px; font-size:12px; border-radius:999px; }
+
+        .alert{
+            display:none;
+            margin:0 0 12px 0;
+            padding:10px 12px;
+            border-radius:10px;
+            border:1px solid transparent;
+            font-size:13px;
+            line-height:1.3;
+            white-space:pre-line;
+        }
+        .alert.show{ display:block; }
+        .alert.success{ background:#ecfdf5; border-color:#bbf7d0; color:#14532d; }
+        .alert.danger{ background:#fef2f2; border-color:#fecaca; color:#7f1d1d; }
+        .alert.warning{ background:#fffbeb; border-color:#fde68a; color:#78350f; }
+        .alert.info{ background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a; }
+
+        .stats{
+            display:grid;
+            grid-template-columns: 1fr;
+            gap:12px;
+            margin-bottom:14px;
+        }
+
+        @media (min-width: 750px){
+            .stats{ grid-template-columns: 1fr 1fr; }
+        }
+
+        .stat{
+            background:#f9fafb;
+            border:1px solid var(--line);
+            border-radius:14px;
+            padding:14px;
+        }
+
+        .statTitle{
+            font-size:12px;
+            color:var(--muted);
+            margin-bottom:6px;
+        }
+
+        .statValue{
+            font-size:16px;
+            font-weight:800;
+            white-space:pre-line;
+        }
+
+        .statValue.big{
+            font-size:26px;
+            letter-spacing:.2px;
+        }
+
+        .row{
+            display:flex;
+            gap:10px;
+            align-items:flex-end;
+            flex-wrap:wrap;
+        }
+
+        .row > div{
+            flex: 1 1 160px;
+            min-width:160px;
+        }
+
+        .divider{
+            border-top:1px solid var(--line);
+            margin:14px 0;
+        }
+
+        .mono{
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        .note{
+            font-size:12px;
+            color:var(--muted);
+            margin-top:12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="topbarInner">
+        <div class="brand">Cajero Web</div>
+        <div class="smallMuted">Portafolio - Ricardo Monroy</div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="grid">
+
+        <!-- PANEL IZQUIERDO: SESIÓN -->
+        <div class="card">
+            <div class="cardHeader">
+                <h2>Iniciar sesión</h2>
+            </div>
+
+            <div class="cardBody">
+                <div id="alert" class="alert"></div>
+
+                <form id="loginForm">
+                    <label>Documento</label>
+                    <input name="documento" type="text" required />
+
+                    <label>Clave (4 dígitos)</label>
+                    <input name="clave" type="password" maxlength="4" required />
+
+                    <button class="btn primary full" type="submit">Ingresar</button>
+                </form>
+
+                <div class="divider"></div>
+
+                <button id="logoutBtn" class="btn ghost full" type="button">Cerrar sesión</button>
+            </div>
+        </div>
+
+        <!-- PANEL DERECHO: DASHBOARD -->
+        <div class="card">
+            <div class="cardHeader">
+                <div>
+                    <h2 style="margin:0;">Dashboard</h2>
+                    <div class="smallMuted">Estado de sesión y operaciones</div>
+                </div>
+                <button id="refreshBtn" class="btn ghost mini" type="button">Actualizar</button>
+            </div>
+
+            <div class="cardBody">
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="statTitle">Usuario</div>
+                        <div id="userName" class="statValue">Sin sesión</div>
+                        <div id="userDoc" class="smallMuted mono"></div>
+                    </div>
+
+                    <div class="stat">
+                        <div class="statTitle">Saldo</div>
+                        <div id="saldo" class="statValue big">$0,00</div>
+                        <div class="smallMuted">Disponible</div>
+                    </div>
+                </div>
+
+                <!-- ESTADO DEL CAJERO -->
+                <div class="stat" style="margin-bottom:14px;">
+                    <div class="statTitle">Estado del Cajero</div>
+                    <div id="estadoCajero" class="statValue">Cargando...</div>
+                    <div class="smallMuted">Disponibilidad de billetes</div>
+                </div>
+
+                <!-- TABLA INVENTARIO -->
+                <div class="stat" style="margin-bottom:14px;">
+                    <div class="statTitle">Inventario de billetes</div>
+
+                    <div style="overflow:auto; border-radius:12px; border:1px solid #e5e7eb; background:#ffffff;">
+                        <table style="width:100%; border-collapse:collapse; min-width:320px;">
+                            <thead>
+                            <tr style="background:#f9fafb; border-bottom:1px solid #e5e7eb;">
+                                <th style="text-align:left; padding:10px 12px; font-size:12px; color:#6b7280;">Denominación</th>
+                                <th style="text-align:right; padding:10px 12px; font-size:12px; color:#6b7280;">Cantidad</th>
+                            </tr>
+                            </thead>
+                            <tbody id="inventarioBody">
+                            <tr>
+                                <td style="padding:10px 12px; font-size:13px;">Cargando...</td>
+                                <td style="padding:10px 12px; font-size:13px; text-align:right;">-</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="smallMuted" style="margin-top:8px;">Se actualiza con cada operación</div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="row">
+                    <div>
+                        <label>Retirar</label>
+                        <form id="retirarForm" class="row">
+                            <div>
+                                <input name="monto" type="number" step="0.01" placeholder="Monto (múltiplos de 10000)" required />
+                            </div>
+                            <button class="btn danger" type="submit">Retirar</button>
+                        </form>
+                    </div>
+
+                    <div>
+                        <label>Transferir</label>
+                        <form id="transferirForm" class="row">
+                            <div>
+                                <input name="destino" type="text" placeholder="Doc destino" required />
+                            </div>
+                            <div>
+                                <input name="monto" type="number" step="0.01" placeholder="Monto" required />
+                            </div>
+                            <button class="btn success" type="submit">Enviar</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="note">
+                    Tips: prueba bloquear con 3 claves malas. Después de retirar o transferir, la sesión se cierra (según la guía).
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const alertBox = document.getElementById("alert");
+    const userName = document.getElementById("userName");
+    const userDoc = document.getElementById("userDoc");
+    const saldoEl = document.getElementById("saldo");
+    const estadoCajeroEl = document.getElementById("estadoCajero");
+
+    function showAlert(type, msg){
+        alertBox.className = "alert show " + type;
+        alertBox.textContent = msg;
+
+        setTimeout(() => {
+            alertBox.className = "alert";
+            alertBox.textContent = "";
+        }, 4500);
+    }
+
+    function money(n){
+        const val = Number(n || 0);
+        return "$" + val.toLocaleString("es-CO", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    async function refreshMe(){
+        const res = await fetch("/cajero/me");
+        const data = await res.json().catch(() => null);
+
+        if(!data || !data.ok){
+            userName.textContent = "Sin sesión";
+            userDoc.textContent = "";
+            saldoEl.textContent = money(0);
+            return;
+        }
+
+        userName.textContent = data.data.nombre;
+        userDoc.textContent = "Documento: " + data.data.documento;
+        saldoEl.textContent = money(data.data.saldo);
+    }
+
+    async function refreshEstadoCajero(){
+        const res = await fetch("/cajero/estado");
+        const txt = await res.text().catch(() => "No se pudo cargar el estado del cajero");
+        estadoCajeroEl.textContent = txt;
+    }
+
+    async function refreshInventario(){
+        const res = await fetch("/cajero/inventario");
+        const data = await res.json().catch(() => null);
+
+        const body = document.getElementById("inventarioBody");
+
+        if(!data){
+            body.innerHTML = `
+          <tr>
+            <td style="padding:10px 12px; font-size:13px;">No se pudo cargar</td>
+            <td style="padding:10px 12px; font-size:13px; text-align:right;">-</td>
+          </tr>
+        `;
+            return;
+        }
+
+        const entries = Object.entries(data)
+            .map(([denom, cant]) => [Number(denom), Number(cant)])
+            .sort((a,b) => b[0] - a[0]);
+
+        body.innerHTML = entries.map(([denom, cant], idx) => {
+            const bg = idx % 2 === 0 ? "#ffffff" : "#fcfcfd";
+            const color = cant <= 0 ? "#dc2626" : "#111827";
+            const badgeBg = cant <= 0 ? "#fef2f2" : "#ecfdf5";
+            const badgeColor = cant <= 0 ? "#b91c1c" : "#15803d";
+
+            return `
+          <tr style="background:${bg}; border-bottom:1px solid #f1f5f9;">
+            <td style="padding:10px 12px; font-size:13px; color:${color}; font-weight:700;">
+              $${denom.toLocaleString("es-CO")}
+            </td>
+            <td style="padding:10px 12px; font-size:13px; text-align:right;">
+              <span style="
+                display:inline-block;
+                padding:4px 10px;
+                border-radius:999px;
+                background:${badgeBg};
+                color:${badgeColor};
+                font-weight:800;
+                border:1px solid #e5e7eb;
+              ">
+                ${cant}
+              </span>
+            </td>
+          </tr>
+        `;
+        }).join("");
+    }
+
+    async function refreshAll(){
+        await refreshMe();
+        await refreshEstadoCajero();
+        await refreshInventario();
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", refreshAll);
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+
+        const res = await fetch("/login", {
+            method: "POST",
+            body: new URLSearchParams(fd)
+        });
+
+        const txt = await res.text();
+        showAlert(res.ok ? "success" : "danger", txt);
+
+        await refreshAll();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+        const res = await fetch("/logout", { method: "POST" });
+        const txt = await res.text();
+        showAlert("info", txt);
+        await refreshAll();
+    });
+
+    document.getElementById("retirarForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+
+        const res = await fetch("/cajero/retirar", {
+            method: "POST",
+            body: new URLSearchParams(fd)
+        });
+
+        const txt = await res.text();
+        showAlert(res.ok ? "warning" : "danger", txt);
+
+        await refreshAll();
+    });
+
+    document.getElementById("transferirForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+
+        const res = await fetch("/cajero/transferir", {
+            method: "POST",
+            body: new URLSearchParams(fd)
+        });
+
+        const txt = await res.text();
+        showAlert(res.ok ? "success" : "danger", txt);
+
+        await refreshAll();
+    });
+
+    // Inicio
+    refreshAll();
+</script>
+</body>
+</html>
